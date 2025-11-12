@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreGoals Invoice - Belgium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: #f8f9fa;
+            padding: 30px 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .invoice-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a5490 0%, #2874c4 100%);
+            color: white;
+            padding: 40px 50px;
+            position: relative;
+        }
+        
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 10px;
+        }
+        
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .company-info {
+            margin-top: 15px;
+        }
+        
+        .company-name {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .tagline {
+            font-size: 15px;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+        
+        .invoice-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .contact-info {
+            background: #0d3b66;
+            color: #ffffff;
+            padding: 20px 50px;
+            font-size: 13px;
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+        }
+        
+        .contact-label {
+            color: #7fb3d5;
+            font-weight: 600;
+            display: inline-block;
+            width: 80px;
+        }
+        
+        .content {
+            padding: 45px 50px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a5490;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1a5490;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .intro-text {
+            color: #5a6c7d;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #f4f6f8;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            color: #2c3e50;
+            border-bottom: 2px solid #cbd5e0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e8ecef;
+            color: #4a5568;
+        }
+        
+        tbody tr:hover {
+            background: #f8fafb;
+        }
+        
+        .amount {
+            text-align: right;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .subtotal-row {
+            font-weight: 700;
+            background: #eef2f7;
+            border-top: 2px solid #cbd5e0;
+        }
+        
+        .subtotal-row td {
+            padding: 16px;
+            color: #1a5490;
+        }
+        
+        .total-row {
+            font-weight: 700;
+            background: #1a5490;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .total-row td {
+            border: none;
+            padding: 18px 16px;
+        }
+        
+        .note-box {
+            background: #fff8e6;
+            border-left: 5px solid #f5a623;
+            padding: 18px 20px;
+            margin: 25px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #664d03;
+        }
+        
+        .note-box strong {
+            color: #664d03;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 18px 20px;
+            margin: 25px 0;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #0d47a1;
+        }
+        
+        .info-box strong {
+            color: #0d47a1;
+        }
+        
+        .payment-terms {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 4px;
+            margin-top: 35px;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .payment-terms h3 {
+            color: #1a5490;
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .payment-terms ul {
+            margin-left: 20px;
+            line-height: 2;
+            font-size: 13px;
+            color: #4a5568;
+        }
+        
+        .payment-terms li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            background: #f4f6f8;
+            padding: 30px 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+            border-top: 3px solid #1a5490;
+            line-height: 1.8;
+        }
+        
+        .footer strong {
+            color: #2c3e50;
+            font-size: 13px;
+        }
+        
+        .breakdown-item {
+            font-size: 12px;
+            color: #718096;
+            padding-left: 25px;
+            font-style: italic;
+            display: block;
+            margin-top: 4px;
+        }
+        
+        .closing-note {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e8ecef;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #5a6c7d;
+            font-style: italic;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .invoice-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="https://i.imgur.com/ICE1ZPX.png" alt="CoreGoals Logo">
+            </div>
+            <div class="company-info">
+                <div class="company-name">COREGOALS</div>
+                <div class="tagline">Travel Agency</div>
+                <div class="invoice-title">PROJECT COST ESTIMATE</div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <p><span class="contact-label">Email:</span> CoreGoals@outlook.com</p>
+            <p><span class="contact-label">Phone:</span> +44 7346 880455 | +44 7394 307659</p>
+            <p><span class="contact-label">Address:</span> 48 Hopewell Street, Gloucester, GL1 4HG, United Kingdom</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <div class="section-title">Project Overview</div>
+                <p class="intro-text">This document provides a comprehensive breakdown of all costs associated with your Belgium study programme, including university application fees, visa processing expenses, and CoreGoals professional consultancy services.</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Important Notice:</strong> The Tuition Fee of €3,000 must be paid in full directly by the client to the educational institution before proceeding to the visa process and is not included in payments to CoreGoals.
+            </div>
+
+            <div class="section">
+                <div class="section-title">1. University Application & Admission Costs</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th style="text-align: right; width: 150px;">Amount (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>University Application Fee</td>
+                            <td class="amount">50.00</td>
+                        </tr>
+                        <tr>
+                            <td>Document Verification at University in Belgium</td>
+                            <td class="amount">45.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Tuition Fee (Full Payment Required)
+                                <span class="breakdown-item">Payable directly to institution by client before visa process</span>
+                            </td>
+                            <td class="amount" style="color: #718096;">3,000.00</td>
+                        </tr>
+                        <tr class="subtotal-row">
+                            <td>Subtotal — University Application Costs</td>
+                            <td class="amount">95.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <div class="section-title">2. Visa Application & Documentation Costs</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th style="text-align: right; width: 150px;">Amount (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                Affidavit Processing
+                                <span class="breakdown-item">Processed through CoreGoals (or client may arrange independently)</span>
+                            </td>
+                            <td class="amount">2,000.00</td>
+                        </tr>
+                        <tr>
+                            <td>Medical Examination (Selected Centers)</td>
+                            <td class="amount">100.00</td>
+                        </tr>
+                        <tr>
+                            <td>Certification of Documents</td>
+                            <td class="amount">200.00</td>
+                        </tr>
+                        <tr>
+                            <td>Belgium Student Visa Application Fee</td>
+                            <td class="amount">180.00</td>
+                        </tr>
+                        <tr>
+                            <td>Campus France Fee</td>
+                            <td class="amount">150.00</td>
+                        </tr>
+                        <tr>
+                            <td>TLS Contact Service Fee</td>
+                            <td class="amount">200.00</td>
+                        </tr>
+                        <tr>
+                            <td>Belgian Contribution Fee</td>
+                            <td class="amount">250.00</td>
+                        </tr>
+                        <tr class="subtotal-row">
+                            <td>Subtotal — Visa & Documentation Costs</td>
+                            <td class="amount">3,080.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <div class="section-title">3. CoreGoals Professional Service Fees</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service Phase</th>
+                            <th style="text-align: right; width: 150px;">Amount (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Phase 1:</strong> University Application to Document Verification & Admission Letter
+                                <span class="breakdown-item">Includes: Application guidance, document preparation, university liaison, document verification support, and admission letter acquisition</span>
+                            </td>
+                            <td class="amount">500.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Phase 2:</strong> Admission to Visa Application Completion
+                                <span class="breakdown-item">Includes: Visa documentation preparation, Campus France processing, application submission, appointment scheduling, biometric support, and post-decision assistance</span>
+                            </td>
+                            <td class="amount">800.00</td>
+                        </tr>
+                        <tr class="subtotal-row">
+                            <td>Subtotal — Professional Service Fees</td>
+                            <td class="amount">1,300.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note-box">
+                <strong>Scholarship & Discount Success Fee:</strong> In the event that CoreGoals successfully negotiates tuition fee discounts or scholarships from the university on your behalf, an additional service fee equivalent to 30% of the total discount or scholarship value will be applied and invoiced separately upon confirmation.
+            </div>
+
+            <div class="section">
+                <div class="section-title">Total Project Investment Summary</div>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td><strong>University Application & Admission Costs</strong></td>
+                            <td class="amount">€95.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visa Application & Documentation Costs</strong></td>
+                            <td class="amount">€3,080.00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CoreGoals Professional Service Fees</strong></td>
+                            <td class="amount">€1,300.00</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>TOTAL PROJECT COST</strong></td>
+                            <td class="amount"><strong>€4,475.00</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 15px; font-size: 12px; color: #718096; font-style: italic;">
+                    * Excludes Tuition Fee of €3,000.00 (payable directly to institution by client before visa process)
+                </p>
+            </div>
+
+            <div class="payment-terms">
+                <h3>Payment Terms & Conditions</h3>
+                <ul>
+                    <li><strong>Phase 1 Service Fee:</strong> €500.00 is due upon commencement of the university application process</li>
+                    <li><strong>Phase 2 Service Fee:</strong> €800.00 is due upon receipt of admission letter and commencement of visa application procedures</li>
+                    <li><strong>Third-Party Fees:</strong> All visa-related fees and documentation costs are payable as incurred throughout the application process</li>
+                    <li><strong>Tuition Fee:</strong> The €3,000.00 tuition fee must be remitted directly to the educational institution by the client in full before proceeding to visa application</li>
+                    <li><strong>Affidavit Option:</strong> Client may choose to process affidavit independently or utilize CoreGoals' affidavit processing service (€2,000.00)</li>
+                    <li><strong>Scholarship Success Fee:</strong> 30% of any discount or scholarship value secured by CoreGoals, payable upon official confirmation</li>
+                    <li><strong>Currency:</strong> All fees are quoted in Euros (€) and are subject to revision based on official fee changes by Belgian authorities</li>
+                    <li><strong>Validity:</strong> This quotation is valid for 30 days from the date of issue</li>
+                </ul>
+            </div>
+
+            <div class="closing-note">
+                We trust this comprehensive breakdown provides complete clarity regarding your investment in your Belgium education journey. CoreGoals is committed to providing exceptional service throughout your application process. Should you require any clarification or have questions regarding this estimate, please do not hesitate to contact our team using the details provided above.
+            </div>
+        </div>
+        
+        <div class="footer">
+            <strong>COREGOALS TRAVEL AGENCY</strong><br>
+            Professional Belgium Study Pathway Management & Advisory Services<br>
+            48 Hopewell Street, Gloucester, GL1 4HG, United Kingdom<br>
+            CoreGoals@outlook.com | +44 7346 880455 | +44 7394 307659
+        </div>
+    </div>
+</body>
+</html>
